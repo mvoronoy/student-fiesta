@@ -1,0 +1,56 @@
+@startuml purchase-ticket-state
+' LB-9: UML State-diagram процесу придбання квитків (Планета Кіно)
+' Побудовано за діаграмою послідовностей: Authentication -> Reservation -> Purchase / No Purchase
+
+title Придбання квитка: діаграма станів
+
+hide empty description
+
+[*] --> NotAuthenticated
+
+state NotAuthenticated : користувач не увійшов у систему
+
+state Authentication {
+  state Validating : entry / Security Service перевіряє\nдані користувача у Store
+  state auth_check <<choice>>
+  [*] --> Validating
+  Validating --> auth_check
+}
+
+NotAuthenticated --> Authentication : Authentication Request
+auth_check --> NotAuthenticated : [дані невірні]
+auth_check --> Authenticated : [дані вірні]
+
+state Authenticated : користувач авторизований
+
+state Reservation {
+  state SeatSelection : вибір місця на схемі залу
+  state Reserved : entry / Timer.set(15 хв)\nentry / Store: місце(я) "occupied"
+  [*] --> SeatSelection
+  SeatSelection --> SeatSelection : Select seating place
+  SeatSelection --> Reserved : Book place(s)
+}
+
+Authenticated --> Reservation : Select seating place
+
+state Purchase {
+  state PaymentStarted : Payment Service ініціює оплату
+  state WaitingBankConfirmation : очікування відповіді банку
+  [*] --> PaymentStarted
+  PaymentStarted --> WaitingBankConfirmation : redirect / перехід до Bank
+}
+
+Reserved --> Purchase : start payment
+
+state Bought : entry / Store: місце(я) "bought"\nentry / надіслати підтвердження (Email)
+WaitingBankConfirmation --> Bought : confirm
+
+state Cancelled : entry / Booking: скасування броні\nentry / Store: місце(я) "available"
+Reserved --> Cancelled : after(15 хв) / Timer: Cancel
+Purchase --> Cancelled : after(15 хв) / Timer: Cancel
+
+Bought --> [*]
+Cancelled --> [*]
+
+
+@enduml
