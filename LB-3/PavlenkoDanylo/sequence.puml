@@ -1,0 +1,90 @@
+
+@startuml
+
+autonumber
+
+actor "Кухар" as cook
+control "Контролер приготування" as controller
+entity "Овочі" as ovochi
+entity "Курка" as kurka
+entity "Соус" as sous
+entity "Лаваш" as lavash
+entity "Шаурма" as shawarma
+database "Інгредієнти" as storage
+participant "Пательня" as patelnia
+
+cook -> controller: Почати приготування
+activate controller
+
+controller -> storage: Отримати інгредієнти
+storage --> controller: Інгредієнти отримано
+
+== Підготовка овочів ==
+
+controller -> ovochi: Підготувати овочі
+activate ovochi
+ovochi -> ovochi: Нарізати огірок і помідор
+ovochi -> ovochi: Нашаткувати капусту
+ovochi -> ovochi: Посолити овочі
+ovochi --> controller: Овочі готові
+deactivate ovochi
+
+== Приготування курки ==
+
+controller -> kurka: Підготувати куряче філе
+activate kurka
+kurka -> kurka: Просушити філе
+kurka -> kurka: Додати сіль, спеції та лимонний сік
+controller -> patelnia: Налити олію та розігріти
+activate patelnia
+controller -> patelnia: Обсмажити куряче філе
+patelnia --> controller: Філе готове
+deactivate patelnia
+kurka -> kurka: Охолодити та нарізати соломкою
+kurka --> controller: Курка готова
+deactivate kurka
+
+== Приготування соусу ==
+
+controller -> sous: Підготувати інгредієнти соусу
+activate sous
+sous -> sous: Нарізати кріп
+sous -> sous: Подрібнити часник
+sous -> sous: Натерти мариновані огірки
+sous -> sous: Змішати сметану, йогурт і майонез
+sous -> sous: Додати гірчицю, кріп, часник, огірки, сіль і перець
+sous --> controller: Соус готовий
+deactivate sous
+
+== Формування шаурми ==
+
+controller -> lavash: Підготувати два лаваші
+activate lavash
+controller -> lavash: Розділити начинку на дві рівні частини
+
+loop Двічі
+  controller -> lavash: Покласти лаваш на стіл
+  controller -> lavash: Намазати соус біля краю
+  controller -> lavash: Додати капусту, курку, огірок і помідор
+  controller -> lavash: Загорнути краї та скрутити рулет
+end
+
+lavash --> controller: Дві шаурми готово
+deactivate lavash
+
+== Обсмажування ==
+
+controller -> patelnia: Обсмажити шаурму з двох боків
+activate patelnia
+patelnia --> controller: Шаурма підрум'янилася
+deactivate patelnia
+
+controller -> shawarma: Подати готову шаурму
+activate shawarma
+shawarma --> controller: Шаурма готова
+deactivate shawarma
+
+controller --> cook: Приготування завершено
+deactivate controller
+
+@enduml

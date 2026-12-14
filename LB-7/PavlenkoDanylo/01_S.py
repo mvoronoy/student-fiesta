@@ -1,16 +1,30 @@
-#
-#   Fix violation of Single Responsibility Principle (SRP)
-#
+#   Кожен клас має лише одну відповідальність.
 class User:
+    """Тільки дані користувача."""
     def __init__(self, name, email):
         self.name = name
         self.email = email
 
-    def save_to_database(self):
-        print(f"Saving {self.name} to database")
 
-    def send_email(self, message):
-        print(f"Sending email to {self.email}: {message}")
+class UserRepository:
+    """Тільки збереження в базу даних."""
+    def save(self, user):
+        print(f"Saving {user.name} to database")
 
-    def generate_report(self):
-        print(f"Generating report for {self.name}")
+
+class EmailService:
+    """Тільки надсилання листів."""
+    def send(self, user, message):
+        print(f"Sending email to {user.email}: {message}")
+
+
+class ReportGenerator:
+    """Тільки створення звітів."""
+    def generate(self, user):
+        print(f"Generating report for {user.name}")
+
+
+user = User("Danylo", "danylo@example.com")
+UserRepository().save(user)
+EmailService().send(user, "Hello!")
+ReportGenerator().generate(user)

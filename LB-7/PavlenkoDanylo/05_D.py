@@ -1,10 +1,18 @@
-#
-#  Fix violation of Dependency Inversion Principle (DIP)
-# High-level modules should not depend on low-level modules. Both should depend on abstractions.
-#
+#   UserService залежить від абстракції Database, а не від MySQL.
+from abc import ABC, abstractmethod
 
 
-class MySQLDatabase:
+class Database(ABC):
+    @abstractmethod
+    def connect(self):
+        pass
+
+    @abstractmethod
+    def save(self, data):
+        pass
+
+
+class MySQLDatabase(Database):
     def connect(self):
         print("Connecting to MySQL")
 
@@ -13,13 +21,13 @@ class MySQLDatabase:
 
 
 class UserService:
-    def __init__(self):
-        self.database = MySQLDatabase()
+    def __init__(self, database: Database):
+        self.database = database
 
     def register_user(self, name):
         self.database.connect()
         self.database.save(name)
 
 
-service = UserService()
+service = UserService(MySQLDatabase())
 service.register_user("Alice")

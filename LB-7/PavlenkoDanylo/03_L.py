@@ -1,26 +1,34 @@
-#
-#  Fix violation of  Liskov Substitution Principle (LSP)
-# Objects of a superclass should be replaceable with objects of its subclasses without breaking program correctness.
-#
+#   Метод fly() є лише в тих птахів, які справді літають.
+from abc import ABC, abstractmethod
+
 
 class Bird:
-    def fly(self):
-        print("Flying...")
+    def eat(self):
+        print(f"{type(self).__name__} is eating")
 
-class Sparrow(Bird):
+
+class FlyingBird(Bird, ABC):
+    @abstractmethod
+    def fly(self):
+        pass
+
+
+class Sparrow(FlyingBird):
     def fly(self):
         print("Sparrow is flying")
 
+
 class Penguin(Bird):
-    def fly(self):
-        raise NotImplementedError("Penguins cannot fly")
+    def swim(self):
+        print("Penguin is swimming")
 
 
-def make_bird_fly(bird):
+def make_bird_fly(bird: FlyingBird):
     bird.fly()
 
 
-birds = [Sparrow(), Penguin()]
+for bird in [Sparrow(), Penguin()]:
+    bird.eat()
 
-for bird in birds:
-    make_bird_fly(bird)
+make_bird_fly(Sparrow())
+Penguin().swim()
