@@ -1,0 +1,50 @@
+@startuml purchase-ticket-state
+title Діаграма станів: придбання квитків
+
+state "Неавтентифікований" as Unauthenticated
+Unauthenticated : Користувач відкриває "Планета Кіно"
+
+state "Автентифікація" as Authentication {
+  [*] --> Validating
+  state "Перевірка даних користувача" as Validating
+  Validating : Security Service перевіряє дані\nу сховищі (Store)
+}
+
+state "Резервація" as Reservation {
+  [*] --> SeatSelection
+  state "Вибір місця" as SeatSelection
+  state "Місце зарезервовано" as Reserved
+  SeatSelection --> Reserved : Забронювати місце(я) /\nвстановити таймер (15),\nпозначити зайнятим
+  Reserved : Місце зайняте у сховищі\nТаймер працює (15)
+}
+
+state "Купівля" as Purchase {
+  [*] --> PaymentInProgress
+  state "Оплата в процесі" as PaymentInProgress
+  state "Квиток куплено" as Bought
+  PaymentInProgress : Payment Service перенаправляє до банку
+  PaymentInProgress --> Bought : Банк підтвердив /\nпозначити купленим
+  Bought : Місце куплене у сховищі
+}
+
+state "Купівлю не здійснено" as NoPurchase {
+  [*] --> Cancelled
+  state "Скасовано" as Cancelled
+  state "Місце вільне" as Available
+  Cancelled --> Available : Позначити доступним
+  Available : Місце знову доступне для бронювання
+}
+
+Unauthenticated --> Authentication : Запит на автентифікацію
+Authentication --> Unauthenticated : Дані користувача невірні
+Authentication --> Reservation : Дані користувача вірні
+
+Reservation --> Purchase : Почати оплату
+Reservation --> NoPurchase : Таймер сплив /\nскасувати
+
+Purchase --> NoPurchase : Таймер сплив /\nскасувати
+
+Purchase --> [*] : Підтвердження (Email)
+NoPurchase --> [*]
+
+@enduml
