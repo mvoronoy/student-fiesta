@@ -1,0 +1,62 @@
+@startuml
+title Діаграма станів процесу придбання квитків (Планета Кіно)
+
+skinparam shadowing false
+skinparam ArrowColor #2D3748
+skinparam state {
+  BackgroundColor #EEF2F7
+  BorderColor #4A5568
+}
+
+[*] --> Authenticating : 1. Authentication Request
+
+state "Authentication" as Auth {
+  state "Перевірка даних (Authenticating)" as Authenticating
+  Authenticating : do / 2. Validate user info (Store)
+  state authCheck <<choice>>
+  Authenticating --> authCheck
+}
+
+state "Помилка автентифікації (Auth Failed)" as AuthFailed
+authCheck --> AuthFailed : [дані невалідні]
+AuthFailed --> Authenticating : повторна спроба
+AuthFailed --> [*] : завершення сесії
+
+authCheck --> SelectingSeat : [дані валідні]
+
+state "Reservation" as Reservation {
+  state "Вибір місця (Selecting Seat)" as SelectingSeat
+  state "Місце обрано (Seat Selected)" as SeatSelected
+  state "Місце заброньовано (Reserved)" as Reserved
+  Reserved : entry / 5. Set timeout(15) (Timer)
+  Reserved : entry / 6. Mark occupied (Store)
+  Reserved : do / очікування оплати (до 15 хв)
+
+  SelectingSeat --> SeatSelected : 3. Select seating place
+  SeatSelected --> Reserved : 4. Book place(s)
+}
+
+state "Purchase" as Purchase {
+  state "Обробка оплати (Payment Processing)" as PaymentProcessing
+  PaymentProcessing : entry / 8. redirect (Bank)
+  state "Оплачено (Purchased)" as Purchased
+  Purchased : entry / 10. Mark bought (Store)
+  Purchased : entry / 11. confirm (Email) (User)
+
+  PaymentProcessing --> Purchased : 9. confirm (Bank)
+}
+
+Reserved --> PaymentProcessing : 7. start payment
+
+state "No Purchase" as NoPurchase {
+  state "Бронювання скасовано (Cancelled)" as Cancelled
+  Cancelled : entry / 13. Mark available (Store)
+}
+
+Reserved -[#red]-> Cancelled : 12. timeout(15) / Cancel (Timer -> Booking)
+PaymentProcessing -[#red]-> Cancelled : 12. timeout(15) / Cancel (Timer -> Booking)
+
+Purchased --> [*]
+Cancelled --> [*]
+
+@enduml
