@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+
+actor "Клієнт" as Customer
+actor "Постійний клієнт" as LoyaltyMember
+actor "Кухар" as Cook
+actor "Кур'єр" as Courier
+actor "Адміністратор" as Admin
+
+usecase "Переглянути меню" as Menu
+usecase "Створити замовлення" as CreateOrder
+usecase "Кастомізувати піцу" as Customize
+usecase "Замінити відсутні інгредієнти" as Replace
+usecase "Оплатити замовлення" as Pay
+usecase "Використати бонуси" as Bonus
+usecase "Скасувати замовлення" as Cancel
+usecase "Відстежувати доставку" as Track
+usecase "Приготувати замовлення" as Prepare
+usecase "Доставити замовлення" as Deliver
+usecase "Керувати меню та цінами" as Manage
+
+Customer <|-- LoyaltyMember
+
+Customer --> Menu
+Customer --> CreateOrder
+Customer --> Cancel
+Customer --> Track
+LoyaltyMember --> Bonus
+Cook --> Prepare
+Cook --> Replace
+Courier --> Deliver
+Admin --> Manage
+
+CreateOrder ..> Pay
+Customize ..> CreateOrder
+Replace ..> Prepare
+Bonus ..> Pay
+@enduml
