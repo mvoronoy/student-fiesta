@@ -1,0 +1,41 @@
+@startuml purchase-ticket-state
+title Діаграма станів процесу придбання квитків
+
+state "Головна сторінка" as MainPage
+
+state "Користувач увійшов у систему" as LoggedIn {
+  state "Перегляд доступних заходів" as Browsing
+  [*] --> Browsing
+}
+
+state "Вибір місця" as SeatSelection
+
+state "Бронювання квитка" as Booking {
+  state "Очікування підтвердження оплати" as WaitingPayment
+  [*] --> WaitingPayment
+}
+
+state "Обробка платежу" as Payment
+
+state "Квиток куплено" as Purchased
+state "Замовлення скасовано" as Cancelled
+
+[*] --> MainPage : Відкрити сайт
+
+MainPage --> LoggedIn : Авторизація користувача\n/ Перевірка облікових даних
+
+LoggedIn --> SeatSelection : Вибрати захід
+SeatSelection --> Booking : Підтвердити вибір місця\n/ Створити бронювання
+
+Booking --> Payment : Перейти до оплати\n/ Передати дані замовлення
+
+Payment --> Purchased : Оплата успішна\n/ Створити електронний квиток
+
+Booking --> Cancelled : вийшло час бронювання
+
+Payment --> Cancelled : Помилка оплати\n/ Скасувати бронювання
+
+Purchased --> [*]
+Cancelled --> [*]
+
+@enduml
