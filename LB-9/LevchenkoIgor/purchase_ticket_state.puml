@@ -1,0 +1,29 @@
+@startuml
+title Придбання квитка - діаграма станів
+
+[*] --> Автентифікація : Authentication Request
+
+Автентифікація : Validate user info
+Автентифікація --> ВибірМісць : [дані підтверджено]
+
+ВибірМісць : Select seating place
+
+state "Бронювання активне (таймер 15 хв)" as Бронь {
+  [*] --> Заброньовано
+  Заброньовано : entry / Set timeout(15)
+  Заброньовано : entry / Mark occupied
+  Заброньовано --> ОчікуванняОплати : start payment
+  ОчікуванняОплати : entry / redirect to Bank
+}
+
+ВибірМісць --> Бронь : Book place(s)
+
+Бронь --> Куплено : confirm (Bank) / Mark bought
+Бронь --> Скасовано : timeout / Cancel
+
+Куплено : entry / confirm (Email)
+Скасовано : entry / Mark available
+
+Куплено --> [*]
+Скасовано --> [*]
+@enduml
