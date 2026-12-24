@@ -1,0 +1,36 @@
+
+@startuml
+
+title Приготування шаурми
+
+actor "Кухар" as cook
+participant "Інгредієнти" as ingredients
+participant "Дошка та ніж" as tools
+participant "Пательня" as pan
+participant "Лаваш" as lavash
+participant "Соус" as sauce
+
+cook -> ingredients : Підготувати продукти
+ingredients --> cook : Продукти готові
+
+cook -> tools : Нарізати овочі
+tools --> cook : Овочі нарізані
+
+cook -> pan : Приготувати курку
+pan --> cook : Курка готова
+
+cook -> lavash : Розкласти лаваш
+lavash --> cook : Лаваш підготовлений
+
+cook -> sauce : Додати соус
+sauce --> cook : Соус готовий
+
+cook -> lavash : Викласти курку та овочі
+cook -> lavash : Загорнути шаурму
+
+cook -> pan : Підсмажити шаурму
+pan --> cook : Шаурма підсмажена
+
+cook -> cook : Подати готову шаурму
+
+@enduml
