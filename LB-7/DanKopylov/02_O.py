@@ -11,7 +11,6 @@ class RegularDiscount(Discount):
     def apply(self, price):
         return price * 0.95
 
-
 class VipDiscount(Discount):
     def apply(self, price):
         return price * 0.80
