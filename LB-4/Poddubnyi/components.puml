@@ -1,0 +1,54 @@
+
+@startuml
+
+title UML Component Diagram - Система доставки піци
+
+left to right direction
+
+actor "Користувач" as User
+
+package "Система доставки піци" {
+
+    component "Інтерфейс користувача" as UI
+    component "Каталог піци" as Catalog
+    component "Керування замовленнями" as Orders
+    component "Розрахунок вартості" as Price
+    component "Платіжний сервіс" as Payment
+    component "Система відстеження" as Tracking
+    component "Служба доставки" as Delivery
+
+    database "База даних" as DB
+}
+
+component "Кухня" as Kitchen
+component "Кур'єр" as Courier
+
+User --> UI : Створити замовлення
+UI --> Catalog : Обрати піцу та інгредієнти
+Catalog --> Orders : Передати вибір
+
+UI --> Delivery : Вказати адресу доставки
+Delivery --> Orders : Дані доставки
+
+Orders --> Price : Розрахувати ціну
+Price --> DB : Отримати ціни продуктів
+Price --> UI : Показати загальну вартість
+
+User --> UI : Підтвердити замовлення
+UI --> Payment : Оплатити замовлення
+Payment --> DB : Зберегти інформацію про оплату
+Payment --> UI : Підтвердити оплату
+
+Orders --> DB : Зберегти замовлення
+Orders --> Kitchen : Передати замовлення на кухню
+Kitchen --> Tracking : Повідомити про готовність
+
+Tracking --> DB : Оновити статус замовлення
+Tracking --> UI : Показати стан замовлення
+
+Delivery --> Courier : Передати замовлення кур'єру
+Courier --> Tracking : Повідомити про доставку
+
+Tracking --> User : Показати фінальний статус
+
+@enduml
