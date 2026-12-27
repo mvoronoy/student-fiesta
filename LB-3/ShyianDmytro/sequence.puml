@@ -1,0 +1,25 @@
+@startuml
+autonumber
+actor "Клієнт" as cl
+actor "Кухар" as cook
+participant "Холодильник" as fr
+participant "Гриль" as gr
+participant "Дошка" as bd
+
+cl -> cook: замовити шаурму
+cook -> fr: взяти курку, овочі, соус
+fr --> cook: продукти
+cook -> gr: смажити курку
+activate gr
+gr --> cook: курка готова
+deactivate gr
+cook -> bd: нарізати курку та овочі
+cook -> bd: викласти лаваш
+cook -> bd: додати соус, курку, овочі
+cook -> bd: загорнути лаваш
+cook -> gr: підсмажити шаурму
+activate gr
+gr --> cook: шаурма готова
+deactivate gr
+cook --> cl: віддати шаурму
+@enduml
