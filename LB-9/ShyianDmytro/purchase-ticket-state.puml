@@ -1,0 +1,14 @@
+@startuml
+[*] --> Unauthenticated
+
+Unauthenticated --> Authenticated : Authentication Request / Validate user info
+Authenticated --> SeatSelected : Select seating place
+SeatSelected --> Reserved : Book place(s) / Set timeout(15), Mark occupied
+Reserved --> Payment : start payment / redirect to Bank
+Payment --> Bought : confirm from Bank / Mark bought, send Email
+Reserved --> Cancelled : timeout 15 min / Mark available
+Payment --> Cancelled : timeout 15 min / Mark available
+
+Bought --> [*]
+Cancelled --> [*]
+@enduml
