@@ -1,0 +1,31 @@
+@startuml
+actor Customer
+
+package "Pizza Service" {
+  [Web / Mobile App] as UI
+  [Order Service] as OS
+  [Menu & Ingredients] as MS
+  [Pricing Service] as PS
+  [Payment Service] as PAY
+  [Delivery Tracking] as TR
+  [Notification Service] as NS
+}
+
+database "Orders DB" as DB
+cloud "Bank API" as BANK
+node "Courier App" as CA
+
+Customer --> UI
+UI --> OS : create order\n(ingredients, delivery)
+OS --> MS : get ingredients
+UI --> PS : calculate price
+PS --> MS : ingredient prices
+OS --> PAY : pay order
+PAY --> BANK : payment request
+UI --> TR : order status
+TR --> CA : courier location
+OS --> DB
+TR --> DB
+OS --> NS : status changes
+NS --> Customer : SMS / push
+@enduml
