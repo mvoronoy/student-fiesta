@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+:Customer: as c
+:Cook: as cook
+:Courier: as cr
+:Admin: as a
+:User: as u
+u <|-- c
+u <|-- a
+usecase "Create order" as UC1
+usecase "Customize pizza" as UC2
+usecase "Replace unavailable ingredient" as UC3
+usecase "Cancel order" as UC4
+usecase "Track delivery" as UC5
+usecase "Pay" as UC6
+usecase "Cook pizza" as UC7
+usecase "Deliver order" as UC8
+c --> UC1
+c --> UC4
+c --> UC5
+c --> UC6
+UC1 <.. UC2
+UC2 <.. UC3
+cook --> UC7
+cr --> UC8
+a --> UC3
+@enduml
