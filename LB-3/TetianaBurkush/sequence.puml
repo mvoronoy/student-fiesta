@@ -1,0 +1,18 @@
+@startuml
+actor "Кухар" as cook
+participant "Начинка" as filling
+participant "Гриль" as grill
+participant "Лаваш" as lavash
+
+cook -> filling : Нарізати м'ясо та овочі
+cook -> grill : Посмажити м'ясо
+grill --> cook : М'ясо готове
+
+cook -> lavash : Розгорнути на столі
+cook -> lavash : Змастити соусом
+cook -> lavash : Викласти м'ясо та овочі
+cook -> lavash : Щільно загорнути
+
+cook -> grill : Покласти шаурму на гриль
+grill --> cook : Готова хрустка шаурма!
+@enduml
