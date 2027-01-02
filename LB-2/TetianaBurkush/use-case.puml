@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+skinparam linetype polyline
+
+' Актори
+:Guest: as guest
+:Client: as client
+:Cook: as cook
+:Courier: as courier
+
+' Дії сервісу
+usecase "view menu" as menu
+usecase "order a pizza" as order
+usecase "leave a review" as review
+usecase "pay online" as pay
+usecase "bake a pizza" as bake
+usecase "deliver a pizza" as deliver
+
+' Наслідування
+guest <|-- client
+
+' Хто що робить
+guest --> menu
+client --> order
+client --> review
+cook --> bake
+courier --> deliver
+
+' Залежність
+order ..> pay : <<include>>
+@enduml
