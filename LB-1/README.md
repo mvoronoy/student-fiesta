@@ -94,3 +94,5 @@ git push origin main
 [Poddubny](Poddubnyi/hello.txt)
 
 [Shyian](ShyianDmytro/hello.txt)
+
+[TetianaBurkush](TetianaBurkush/hello.txt)
